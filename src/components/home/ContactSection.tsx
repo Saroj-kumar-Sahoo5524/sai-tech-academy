@@ -8,7 +8,7 @@ const contactInfo = [
     icon: "📍",
     title: "Our Office Address",
     // lines: ["Jaydev Vihar, BBSR", "Odisha, INDIA"],
-    lines: ["opening soon", "Bhubaneswar, Odisha, INDIA"],
+    lines: ["Plot No-4708/1", "Gajapati Nagar", "Near Sainik School", "Bhubaneswar, Odisha-751005"],
     color: "from-indigo-500 to-blue-600",
     href: "https://maps.google.com/?q=Jaydev+Vihar+Bhubaneswar",
   },
@@ -293,11 +293,10 @@ export default function ContactSection() {
             initial={{ opacity: 0, y: 50, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 50, scale: 0.9 }}
-            className={`fixed bottom-8 right-8 z-[100] flex items-center gap-4 px-6 py-4 rounded-2xl shadow-2xl backdrop-blur-xl border ${
-              status === "success"
+            className={`fixed bottom-8 right-8 z-[100] flex items-center gap-4 px-6 py-4 rounded-2xl shadow-2xl backdrop-blur-xl border ${status === "success"
                 ? "bg-emerald-950/80 border-emerald-500/50 text-emerald-300 shadow-emerald-500/20"
                 : "bg-red-950/80 border-red-500/50 text-red-300 shadow-red-500/20"
-            }`}
+              }`}
           >
             <div className={`p-2 rounded-full ${status === "success" ? "bg-emerald-500/20 text-emerald-400" : "bg-red-500/20 text-red-400"}`}>
               {status === "success" ? <CheckCircle2 className="w-6 h-6" /> : <XCircle className="w-6 h-6" />}

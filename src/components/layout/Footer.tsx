@@ -42,7 +42,7 @@ export default function Footer() {
             </Link>
             <p className="text-slate-400 text-sm leading-relaxed mb-5">
               Transforming IT aspirations into achievements. Premier training institute
-               with 4+ years of excellence.
+              with 4+ years of excellence.
             </p>
             {/* Social links */}
             <div className="flex gap-3">
@@ -109,7 +109,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-sm text-slate-400">
                 <span className="text-indigo-400 flex-shrink-0 mt-0.5">📍</span>
-                <span>Opening soon, Bhubaneswar, Odisha, INDIA</span>
+                <span>Plot No-4708/1, Gajapati Nagar, Near Sainik School, Bhubaneswar, Odisha-751005</span>
               </li>
               <li className="flex items-start gap-3 text-sm text-slate-400">
                 <span className="text-indigo-400 flex-shrink-0">✉️</span>
