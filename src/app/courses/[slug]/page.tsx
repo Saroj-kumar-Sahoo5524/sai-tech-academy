@@ -2,6 +2,7 @@ import { getCourseBySlug, courses } from "@/lib/data/courses";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import CourseJsonLd from "@/components/seo/CourseJsonLd";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -14,11 +15,55 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const course = getCourseBySlug(slug);
-  if (!course) return { title: "Course Not Found" };
+
+  if (!course) {
+    return {
+      title: "Course Not Found",
+      robots: {
+        index: false,
+        follow: false,
+      },
+    };
+  }
+
+  // Use course-specific SEO content when available; otherwise use safe defaults.
+  const seoTitle =
+    course.seo?.title ?? `${course.shortTitle} Training | Sai Tech Academy`;
+  const seoDescription = course.seo?.description ?? course.description;
+  const canonicalUrl = `/courses/${course.slug}`;
+
   return {
-    title: `${course.title} — Sai Tech Academy`,
-    description: course.longDescription,
-    keywords: [`${course.shortTitle} course`, "IT training Odisha", "Sai Tech Academy", ...course.tools],
+    title: seoTitle,
+    description: seoDescription,
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: "website",
+      title: seoTitle,
+      description: seoDescription,
+      url: canonicalUrl,
+      siteName: "Sai Tech Academy",
+      locale: "en_IN",
+      images: [
+        {
+          url: "/og-image.jpg",
+          width: 1200,
+          height: 630,
+          alt: `${course.shortTitle} - Sai Tech Academy`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seoTitle,
+      description: seoDescription,
+      images: ["/og-image.jpg"],
+    },
+    robots: {
+      index: true,
+      follow: true,
+    },
   };
 }
 
@@ -30,7 +75,9 @@ export default async function CourseDetailPage({ params }: Props) {
   const otherCourses = courses.filter((c) => c.slug !== slug).slice(0, 3);
 
   return (
-    <main className="min-h-screen bg-[#0B1120] pb-24" style={{ paddingTop: '9rem' }}>
+    <>
+      <CourseJsonLd course={course} />
+      <main className="min-h-screen bg-[#0B1120] pb-24" style={{ paddingTop: '9rem' }}>
       {/* Hero */}
       <section className={`relative py-20 bg-gradient-to-br ${course.gradient} overflow-hidden`}>
         <div className="absolute inset-0 bg-[#0B1120]/60" />
@@ -39,13 +86,13 @@ export default async function CourseDetailPage({ params }: Props) {
         </div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-sm text-white/60 mb-8">
+          <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-white/60 mb-8">
             <Link href="/" className="hover:text-white transition-colors">Home</Link>
-            <span>/</span>
+            <span aria-hidden="true">/</span>
             <Link href="/courses" className="hover:text-white transition-colors">Courses</Link>
-            <span>/</span>
-            <span className="text-white">{course.shortTitle}</span>
-          </div>
+            <span aria-hidden="true">/</span>
+            <span className="text-white" aria-current="page">{course.shortTitle}</span>
+          </nav>
 
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -53,7 +100,7 @@ export default async function CourseDetailPage({ params }: Props) {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={course.logo}
-                  alt={course.shortTitle}
+                  alt={`${course.shortTitle} course logo at Sai Tech Academy`}
                   width={52}
                   height={52}
                   className="object-contain w-full h-full"
@@ -199,7 +246,7 @@ export default async function CourseDetailPage({ params }: Props) {
             {/* Contact quick */}
             <div className="glass-card rounded-3xl p-6 border border-white/5 space-y-3">
               <h3 className="text-lg font-bold text-white font-outfit">Have Questions?</h3>
-              <a href="tel:+919861257949" className="flex items-center gap-3 text-slate-300 hover:text-white text-sm transition-colors">
+              <a href="tel:+919148531106" className="flex items-center gap-3 text-slate-300 hover:text-white text-sm transition-colors">
                 <span className="text-indigo-400">📞</span> +91-9148531106
               </a>
               <a href="mailto:info@saitechacademy.com" className="flex items-center gap-3 text-slate-300 hover:text-white text-sm transition-colors">
@@ -232,6 +279,7 @@ export default async function CourseDetailPage({ params }: Props) {
           ))}
         </div>
       </section>
-    </main>
+      </main>
+    </>
   );
 }

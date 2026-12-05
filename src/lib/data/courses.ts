@@ -5,6 +5,10 @@ export interface Course {
   shortTitle: string;
   description: string;
   longDescription: string;
+  seo?: {
+    title: string;
+    description: string;
+  };
   duration: string;
   mode: string;
   instructor: string;
@@ -31,6 +35,10 @@ export const courses: Course[] = [
     shortTitle: "Java Full Stack+AI",
     description: "Dive into Java with this comprehensive course covering Core Java, Spring Boot, Microservices, Hibernate, REST APIs and more.",
     longDescription: "Master Java from the ground up with real-world projects. This comprehensive program covers Core Java, OOPs, Collections, Spring Boot, Spring MVC, Hibernate/JPA, Microservices, REST APIs, and deployment. Learn industry-grade patterns used at top companies.",
+    seo: {
+      title: "Java Full Stack Training in Bhubaneswar | Sai Tech Academy",
+      description: "Learn Core Java, Spring Boot, Hibernate, REST APIs and Microservices through practical projects at Sai Tech Academy in Bhubaneswar.",
+    },
     duration: "6 Months",
     mode: "Online",
     instructor: "Mr. Amit",
@@ -72,6 +80,10 @@ export const courses: Course[] = [
     shortTitle: "Python Development",
     description: "Learn Python for data science, web development and automation with hands-on projects and real-world applications.",
     longDescription: "From beginner to pro — this program covers Python fundamentals, OOPs, Django/Flask web frameworks, data science with Pandas & NumPy, machine learning with Scikit-learn, automation scripting, and deployment.",
+    seo: {
+      title: "Python Development Training in Bhubaneswar | Sai Tech Academy",
+      description: "Learn Python development, Django, Flask, data analysis libraries, machine learning basics and API development through practical training at Sai Tech Academy.",
+    },
     duration: "4 Months",
     mode: "Online",
     instructor: "Mr. Saroj",
@@ -113,6 +125,10 @@ export const courses: Course[] = [
     shortTitle: "DevOps",
     description: "Accelerate the development lifecycle with DevOps practices. Master CI/CD, Docker, Kubernetes, Jenkins, Terraform and more.",
     longDescription: "Become a DevOps engineer ready for enterprise environments. Learn CI/CD pipelines, container orchestration, infrastructure as code, cloud deployment, and monitoring. Covers AWS, Azure, Jenkins, Docker, Kubernetes and Terraform.",
+    seo: {
+      title: "DevOps Training in Bhubaneswar | Sai Tech Academy",
+      description: "Learn Docker, Kubernetes, Jenkins, CI/CD, Terraform, AWS and monitoring through practical DevOps training at Sai Tech Academy in Bhubaneswar.",
+    },
     duration: "4 Months",
     mode: "Online",
     instructor: "Mr. Rupesh",
@@ -155,6 +171,10 @@ export const courses: Course[] = [
     shortTitle: "AWS Cloud",
     description: "Become an expert in cloud computing with AWS. Prepare for AWS certifications with hands-on lab practice.",
     longDescription: "Comprehensive AWS training covering core services, architecture best practices, security, cost optimization, and real deployment scenarios. Aligned with AWS Solutions Architect Associate certification.",
+    seo: {
+      title: "AWS Cloud Training in Bhubaneswar | Sai Tech Academy",
+      description: "Learn AWS cloud services, EC2, S3, RDS, VPC, Lambda, security and cloud architecture through hands-on training at Sai Tech Academy.",
+    },
     duration: "3 Months",
     mode: "Online",
     instructor: "Mr. Rupesh",
@@ -194,6 +214,10 @@ export const courses: Course[] = [
     shortTitle: "Software Testing",
     description: "Master software testing with hands-on labs covering manual testing, Selenium automation, API testing and more.",
     longDescription: "Become a skilled QA engineer. Learn SDLC, STLC, manual testing, Selenium WebDriver with Java/Python, TestNG, JUnit, API testing with Postman/Rest Assured, performance testing, and Agile/Scrum testing practices.",
+    seo: {
+      title: "Software Testing Course in Bhubaneswar | Sai Tech Academy",
+      description: "Learn manual testing, Selenium automation, API testing, Rest Assured, JMeter and Agile testing through practical software testing training at Sai Tech Academy.",
+    },
     duration: "3 Months",
     mode: "Online",
     instructor: "Mr. **",
@@ -234,6 +258,10 @@ export const courses: Course[] = [
     shortTitle: "Data Science",
     description: "Unleash the power of data with ML & statistics. Build predictive models and data-driven applications.",
     longDescription: "Comprehensive data science program covering statistics, Python, data wrangling, EDA, machine learning algorithms, deep learning fundamentals, NLP, and model deployment. Build a portfolio of 5+ real projects.",
+    seo: {
+      title: "Data Science and Machine Learning Training in Bhubaneswar | Sai Tech Academy",
+      description: "Learn Python, statistics, data analysis, machine learning, deep learning and model deployment through practical Data Science training at Sai Tech Academy.",
+    },
     duration: "5 Months",
     mode: "Online",
     instructor: "Mr. **",
@@ -275,6 +303,10 @@ export const courses: Course[] = [
     shortTitle: "Web Development",
     description: "Build dynamic & responsive websites from scratch. Master HTML, CSS, JavaScript, React, Node.js and more.",
     longDescription: "Complete full-stack web development from frontend to backend. Learn HTML5, CSS3, JavaScript ES6+, React.js, Node.js, Express.js, MongoDB, REST APIs, authentication, and cloud deployment.",
+    seo: {
+      title: "Full Stack Web Development Training in Bhubaneswar | Sai Tech Academy",
+      description: "Learn HTML, CSS, JavaScript, React, Node.js, databases and REST APIs by building practical web development projects at Sai Tech Academy.",
+    },
     duration: "5 Months",
     mode: "Online",
     instructor: "Mr. Saroj",
@@ -315,6 +347,10 @@ export const courses: Course[] = [
     shortTitle: "SAP",
     description: "Unlock the power of SAP with this in-depth course covering SAP modules used in enterprise environments.",
     longDescription: "Gain expertise in SAP ERP system covering core modules. Learn SAP navigation, master data, financial accounting integration, logistics, and business process automation using SAP tools.",
+    seo: {
+      title: "SAP Training in Bhubaneswar | Sai Tech Academy",
+      description: "Build SAP skills with training in SAP ERP navigation, business processes, enterprise modules and reporting at Sai Tech Academy in Bhubaneswar.",
+    },
     duration: "3 Months",
     mode: "Online",
     instructor: "Mr. **",
@@ -353,6 +389,10 @@ export const courses: Course[] = [
     shortTitle: "Linux",
     description: "Master Linux system administration, shell scripting, networking, and DevOps integration for enterprise environments.",
     longDescription: "Comprehensive Linux training covering distributions, file system management, user administration, shell scripting, networking, security hardening, and integration with DevOps tools. Perfect for system administrators and DevOps engineers.",
+    seo: {
+      title: "Linux Administration Training in Bhubaneswar | Sai Tech Academy",
+      description: "Learn Linux administration, shell scripting, networking, security, server management and DevOps integration through practical training at Sai Tech Academy.",
+    },
     duration: "2 Months",
     mode: "Online",
     instructor: "Mr. Rupesh",

@@ -1,45 +1,52 @@
-"use client";
-import dynamic from "next/dynamic";
-import TrustedCompanies from "@/components/home/TrustedCompanies";
-import StatsSection from "@/components/home/StatsSection";
-import PopularCourses from "@/components/home/PopularCourses";
-import CTABanner from "@/components/home/CTABanner";
-import AboutPage from "./about/page";
-import WhyChooseUs from "@/components/home/WhyChooseUs";
-import ServicesPage from "./services/page";
-import TestimonialsPage from "./testimonials/page";
 
-// Dynamic import for hero (contains React Three Fiber) — SSR disabled
-const HeroSection = dynamic(() => import("@/components/home/HeroSection"), {
-  ssr: false,
-  loading: () => (
-    <div className="min-h-screen flex items-center justify-center" style={{ background: "#0B1120" }}>
-      <div
-        style={{
-          width: 48,
-          height: 48,
-          borderRadius: "50%",
-          border: "2px solid #4F46E5",
-          borderTopColor: "transparent",
-          animation: "spin 1s linear infinite",
-        }}
-      />
-    </div>
-  ),
-});
+import type { Metadata } from "next";
+import HomePageClient from "./HomePageClient";
+
+export const metadata: Metadata = {
+  title: {
+    absolute:
+      "Software Training Institute in Bhubaneswar | Sai Tech Academy",
+  },
+
+  description:
+    "Join Sai Tech Academy in Bhubaneswar for practical training in Java Full Stack, Data Analytics, Data Engineering, Python Development, DevOps and AI. Learn through industry-oriented projects.",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  openGraph: {
+    type: "website",
+    title: "Software Training Institute in Bhubaneswar | Sai Tech Academy",
+    description:
+      "Join Sai Tech Academy in Bhubaneswar for practical training in Java Full Stack, Data Analytics, Data Engineering, Python Development, DevOps and AI.",
+    url: "/",
+    siteName: "Sai Tech Academy",
+    locale: "en_IN",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Sai Tech Academy - Software Training Institute",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Software Training Institute in Bhubaneswar | Sai Tech Academy",
+    description:
+      "Practical IT training in Java Full Stack, Python, Data Analytics, Data Engineering, DevOps and AI at Sai Tech Academy.",
+    images: ["/og-image.jpg"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+};
 
 export default function HomePage() {
-  return (
-    <>
-      <HeroSection />
-      <div className="mt-16"><AboutPage /></div>
-      <div className="mt-16"><WhyChooseUs /></div>
-      <div className="mt-16"><TrustedCompanies /></div>
-      {/* <div className="mt-16"><StatsSection /></div> */}
-      <div className="mt-16"><ServicesPage /></div>
-      <div className="mt-16"><PopularCourses /></div>
-      <div className="mt-16"><TestimonialsPage /></div>
-      <div className="mt-16"><CTABanner /></div>
-    </>
-  );
+  return <HomePageClient />;
 }
