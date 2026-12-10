@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  // Use course-specific SEO content when available; otherwise use safe defaults.
   const seoTitle =
     course.seo?.title ?? `${course.shortTitle} Training | Sai Tech Academy`;
   const seoDescription = course.seo?.description ?? course.description;
